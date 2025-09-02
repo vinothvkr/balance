@@ -1,7 +1,9 @@
+using Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
+builder.Services.AddBalanceDbContext(builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new Exception("Connection string not found."));
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
 
